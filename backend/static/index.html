@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garment AI Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Preethi Apparel – AI Assistant</h1>
+    <p class="subtitle">Customer Chat + Production Logger</p>
+  </header>
+
+  <main class="grid">
+    <!-- Chat Panel -->
+    <section class="card chat">
+      <div class="card-header">
+        <h2>Customer Chat</h2>
+        <small>Conversations are auto-logged to Excel</small>
+      </div>
+      <div id="chatWindow" class="chat-window"></div>
+      <div class="chat-input">
+        <input id="chatText" type="text" placeholder="Type a message… (e.g., price of polo t-shirt)" />
+        <button id="sendBtn" aria-label="Send">Send</button>
+      </div>
+    </section>
+
+    <!-- Production Panel -->
+    <section class="card prod">
+      <div class="card-header">
+        <h2>Production Task</h2>
+        <small>Saved to Excel: production_tasks.xlsx</small>
+      </div>
+      <form id="prodForm" class="form">
+        <div class="row">
+          <label for="orderId">Order ID</label>
+          <input id="orderId" name="order_id" type="text" placeholder="e.g., ORD-1024" required />
+        </div>
+        <div class="row">
+          <label for="style">Style</label>
+          <input id="style" name="style" type="text" placeholder="e.g., Polo T-Shirt" required />
+        </div>
+        <div class="row">
+          <label for="qty">Quantity</label>
+          <input id="qty" name="quantity" type="number" min="1" step="1" placeholder="e.g., 500" required />
+        </div>
+        <div class="row">
+          <label for="due">Due Date</label>
+          <input id="due" name="due_date" type="date" required />
+        </div>
+        <div class="row">
+          <label for="status">Status</label>
+          <select id="status" name="status" required>
+            <option value="Planned">Planned</option>
+            <option value="Cutting">Cutting</option>
+            <option value="Stitching">Stitching</option>
+            <option value="Finishing">Finishing</option>
+            <option value="Packed">Packed</option>
+          </select>
+        </div>
+        <button type="submit" class="primary">Save Task</button>
+        <p id="prodMsg" class="muted" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>© Preethi Apparel • Demo assistant. Replace rule-based AI with your model when ready.</small>
+  </footer>
+
+  <script>
+    // 🔧 Configure your backend URL here
+    window.BACKEND_URL = "http://127.0.0.1:5000";
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
